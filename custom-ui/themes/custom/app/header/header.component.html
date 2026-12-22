@@ -1,0 +1,48 @@
+<header id="main-site-header">
+  <div class="container h-100 d-flex flex-row align-items-center justify-content-between gapx-3" id="main-site-header-container">
+    <!-- Brand Logo & Primary Navigation -->
+    <div id="header-left"
+      [attr.role]="(isMobile$ | async) ? 'navigation' : 'presentation'"
+      [attr.aria-label]="(isMobile$ | async) ? ('nav.main.description' | translate) : null"
+      class="h-100 flex-fill d-flex flex-row flex-nowrap justify-content-start align-items-center gapx-3 flex-grow-1">
+      <a class="brand-link d-flex align-items-center text-decoration-none my-2 my-md-0" routerLink="/home" [attr.aria-label]="'home.title' | translate" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H12C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20H5.5C4.67157 20 4 19.3284 4 18.5V5.5Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M8.5 8.5H11.5C13.433 8.5 15 10.067 15 12C15 13.933 13.433 15.5 11.5 15.5H8.5V8.5Z" fill="#60a5fa"/>
+          </svg>
+        </span>
+        <span class="brand-text d-flex flex-column">
+          <span class="brand-title">DSpace</span>
+          <span class="brand-subtitle">Digital Repository</span>
+        </span>
+      </a>
+
+      @if ((isMobile$ | async) !== true) {
+        <nav class="navbar navbar-expand p-0 align-items-center flex-grow-1 flex-shrink-1 ms-2" id="desktop-navbar" [attr.aria-label]="'nav.main.description' | translate">
+          <ds-navbar></ds-navbar>
+        </nav>
+      }
+    </div>
+
+    <!-- Search & Account Actions -->
+    <div id="header-right" class="h-100 d-flex flex-row flex-nowrap flex-shrink-0 justify-content-end align-items-center gapx-2 ms-auto">
+      <ds-search-navbar></ds-search-navbar>
+      <div role="toolbar" class="header-toolbar h-100 d-flex flex-row flex-nowrap align-items-center gapx-1">
+        <ds-lang-switch></ds-lang-switch>
+        <ds-context-help-toggle></ds-context-help-toggle>
+        <ds-impersonate-navbar></ds-impersonate-navbar>
+        <ds-auth-nav-menu></ds-auth-nav-menu>
+      </div>
+
+      @if ((isMobile$ | async)) {
+        <div id="mobile-navbar-toggler" class="d-block d-lg-none ms-2">
+          <button id="navbar-toggler" class="btn btn-outline-secondary btn-sm px-2 py-1" type="button" (click)="toggleNavbar()"
+            [attr.aria-label]="'nav.toggle' | translate" aria-controls="collapsible-mobile-navbar" [attr.aria-expanded]="(isNavBarCollapsed$ | async) !== true">
+            <span class="fas fa-bars fa-fw fa-lg toggler-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+:host {
+  --ds-header-navbar-border-bottom-style: solid var(--ds-header-navbar-border-bottom-height) var(--ds-header-navbar-border-bottom-color);
+  --ds-expandable-navbar-border-top-style: solid var(--ds-expandable-navbar-border-top-height) var(--ds-expandable-navbar-border-top-color);
+  --ds-expandable-navbar-height: calc(100vh - var(--ds-header-height));
+
+  div#header-navbar-wrapper {
+    position: relative;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    background-color: #ffffff;
+
+    div#mobile-navbar-wrapper {
+      width: 100%;
+      background-color: #ffffff;
+      position: absolute;
+      z-index: var(--ds-nav-z-index);
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+      nav#collapsible-mobile-navbar {
+        min-height: var(--ds-expandable-navbar-height);
+        height: auto;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #ffffff;
+      }
+    }
+  }
+
+  ::ng-deep ds-user-menu {
+    .ds-menu-item {
+      text-decoration: none;
+    }
+  }
+}

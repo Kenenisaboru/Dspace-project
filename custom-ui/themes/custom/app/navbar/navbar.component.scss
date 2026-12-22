@@ -1,0 +1,63 @@
+:host-context(#desktop-navbar) ::ng-deep #main-site-navigation {
+  .ds-menu-item-wrapper, .ds-menu-item, .ds-menu-toggler-wrapper {
+    display: flex;
+    align-items: center;
+  }
+}
+
+#main-site-navigation ::ng-deep {
+  .ds-menu-toggler-wrapper {
+    text-decoration: none;
+  }
+
+  .ds-menu-item {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.16s ease, color 0.16s ease;
+
+    &:not(.dropdown-menu .ds-menu-item) {
+      padding: 0.45rem 0.8rem;
+    }
+  }
+}
+
+#main-site-navigation ::ng-deep .ds-menu-item-wrapper:not(ds-user-menu .ds-menu-item-wrapper) {
+  border-radius: 8px;
+  transition: background-color 0.16s ease;
+
+  .toggle-menu-icon, .ds-menu-item:not(.dropdown-menu .ds-menu-item) {
+    color: #334155;
+  }
+
+  &:hover, &:focus-within {
+    background-color: #f1f5f9;
+
+    .toggle-menu-icon, .ds-menu-item:not(.dropdown-menu .ds-menu-item) {
+      color: #0f2942;
+    }
+
+    .dropdown-menu {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      padding: 0.35rem;
+
+      .ds-menu-item {
+        color: #334155;
+        background-color: transparent;
+        border-radius: 6px;
+        padding: 0.45rem 0.75rem;
+
+        &:hover, &:focus {
+          color: #1d4ed8;
+          background-color: #eff6ff;
+        }
+      }
+    }
+  }
+}

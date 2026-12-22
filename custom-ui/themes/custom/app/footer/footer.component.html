@@ -1,0 +1,96 @@
+<footer class="pro-footer">
+  @if (showTopFooter) {
+    <div class="top-footer">
+      @if (footerMetadataValue$ | async; as footerMetadataValue) {
+        <div class="container py-4">
+          <ds-markdown-viewer [value]="footerMetadataValue"></ds-markdown-viewer>
+        </div>
+      } @else {
+        <div class="container py-5">
+          <div class="row g-4 text-start">
+            <div class="col-lg-5 col-md-12">
+              <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+                <span class="footer-brand-mark" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H12C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20H5.5C4.67157 20 4 19.3284 4 18.5V5.5Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8.5 8.5H11.5C13.433 8.5 15 10.067 15 12C15 13.933 13.433 15.5 11.5 15.5H8.5V8.5Z" fill="#60a5fa"/>
+                  </svg>
+                </span>
+                <span class="footer-brand-name">DSpace Repository</span>
+              </div>
+              <p class="footer-about mb-0">
+                An open-access institutional repository built to collect, preserve, and disseminate
+                scholarly research, theses, datasets, and digital collections.
+              </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+              <h5 class="footer-heading">Discover</h5>
+              <ul class="list-unstyled footer-links mb-0">
+                <li><a routerLink="/home">Home</a></li>
+                <li><a routerLink="/search">Search</a></li>
+                <li><a routerLink="/community-list">Communities</a></li>
+              </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+              <h5 class="footer-heading">Repository</h5>
+              <ul class="list-unstyled footer-links mb-0">
+                <li><a routerLink="/mydspace">MyDSpace</a></li>
+                <li><a routerLink="/statistics">Statistics</a></li>
+                <li><a routerLink="/submit">Submit Item</a></li>
+              </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-12">
+              <h5 class="footer-heading">Information</h5>
+              <ul class="list-unstyled footer-links mb-0">
+                <li><a routerLink="info/accessibility">{{ 'footer.link.accessibility' | translate }}</a></li>
+                @if (showPrivacyPolicy) {
+                  <li><a routerLink="info/privacy">{{ 'footer.link.privacy-policy' | translate }}</a></li>
+                }
+                @if (showEndUserAgreement) {
+                  <li><a routerLink="info/end-user-agreement">{{ 'footer.link.end-user-agreement' | translate }}</a></li>
+                }
+                @if (showSendFeedback$ | async) {
+                  <li><a routerLink="info/feedback">{{ 'footer.link.feedback' | translate }}</a></li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="bottom-footer">
+    <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="m-0 footer-copy">
+        <a href="https://www.dspace.org/" target="_blank" rel="noopener noreferrer">{{ 'footer.link.dspace' | translate }}</a>
+        {{ 'footer.copyright' | translate:{year: dateObj | date:'y'} }}
+        <a href="https://www.lyrasis.org/" target="_blank" rel="noopener noreferrer">{{ 'footer.link.lyrasis' | translate }}</a>
+      </p>
+
+      <ul class="footer-info list-unstyled d-flex flex-wrap justify-content-center align-items-center gap-3 mb-0">
+        @if (showCookieSettings) {
+          <li>
+            <button class="btn btn-link p-0 footer-meta-link" type="button" (click)="openCookieSettings()">
+              {{ 'footer.link.cookies' | translate }}
+            </button>
+          </li>
+        }
+        <li>
+          <a class="footer-meta-link" routerLink="info/accessibility">{{ 'footer.link.accessibility' | translate }}</a>
+        </li>
+        @if (coarLdnEnabled$ | async) {
+          <li>
+            <a class="footer-meta-link d-inline-flex align-items-center gap-1" routerLink="info/coar-notify-support">
+              <img class="n-coar" src="assets/images/n-coar.svg" [attr.alt]="'menu.header.image.logo' | translate" />
+              {{ 'footer.link.coar-notify-support' | translate }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

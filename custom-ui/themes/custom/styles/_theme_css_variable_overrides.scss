@@ -1,0 +1,76 @@
+:root {
+  /* Header & Navigation */
+  @include media-breakpoint-up(md) {
+    --ds-header-height: 74px;
+    --ds-header-logo-height: 40px;
+  }
+  @include media-breakpoint-down(sm) {
+    --ds-header-height: 68px;
+    --ds-header-logo-height: 36px;
+  }
+
+  --ds-header-bg: rgba(255, 255, 255, 0.94);
+  --ds-header-icon-color: #334155;
+  --ds-header-icon-color-hover: #2563eb;
+  --ds-header-navbar-border-bottom-height: 1px;
+  --ds-header-navbar-border-bottom-color: #e2e8f0;
+
+  --ds-navbar-bg: transparent;
+  --ds-navbar-item-padding: 0.45rem 0.85rem;
+  --ds-navbar-link-color: #334155;
+  --ds-navbar-link-bg: transparent;
+  --ds-navbar-link-color-hover: #0f2942;
+  --ds-navbar-link-bg-hover: #f1f5f9;
+
+  --ds-expandable-navbar-bg: #ffffff;
+  --ds-expandable-navbar-link-color: #334155;
+  --ds-expandable-navbar-link-bg: transparent;
+  --ds-expandable-navbar-link-color-hover: #2563eb;
+  --ds-expandable-navbar-link-bg-hover: #eff6ff;
+  --ds-expandable-navbar-border-top-color: #e2e8f0;
+  --ds-expandable-navbar-border-top-height: 0;
+  --ds-expandable-navbar-padding-top: 0;
+
+  /* Hero Banner */
+  --ds-banner-text-background: rgba(11, 29, 48, 0.72);
+  --ds-banner-background-gradient-width: 240px;
+  --ds-home-news-link-color: #93c5fd;
+  --ds-home-news-link-hover-color: #ffffff;
+
+  /* Admin Sidebar */
+  --ds-admin-sidebar-bg: #0f2942;
+  --ds-admin-sidebar-header-bg: #0b1d30;
+  --ds-admin-sidebar-active-bg: #1b3b5c;
+  --ds-admin-sidebar-link-color: #cbd5e1;
+  --ds-admin-sidebar-link-hover-color: #ffffff;
+
+  /* Breadcrumb */
+  --ds-breadcrumb-bg: #f1f5f9;
+  --ds-breadcrumb-link-color: #475569;
+  --ds-breadcrumb-link-active-color: #0f172a;
+
+  /* Footer */
+  --ds-top-footer-bg: #0f2942;
+  --ds-footer-bg: #0b1d30;
+  --ds-footer-border: 1px solid #1e3a5f;
+  --ds-footer-padding: 0;
+
+  /* Thumbnails & Cards */
+  --ds-thumbnail-placeholder-background: #f1f5f9;
+  --ds-thumbnail-placeholder-border: 1px solid #e2e8f0;
+  --ds-thumbnail-placeholder-color: #64748b;
+
+  /* Misc */
+  --ds-item-page-img-field-default-inline-height: 24px;
+  --ds-item-page-img-field-ror-inline-height: var(--ds-item-page-img-field-default-inline-height);
+  --ds-slider-color: #2563eb;
+  --ds-slider-handle-color: #0f2942;
+
+  /* Custom Tokens */
+  --ds-pro-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-pro-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --ds-pro-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
+  --ds-pro-radius-md: 10px;
+  --ds-pro-radius-lg: 14px;
+  --ds-pro-border: 1px solid #e2e8f0;
+}

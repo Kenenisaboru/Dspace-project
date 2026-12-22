@@ -1,0 +1,71 @@
+<section class="pro-hero mt-ncs">
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+  <div class="container position-relative">
+    @if (homeNewsMetadataValue$ | async; as homeNewsMetadataValue) {
+      <div class="hero-cms-content py-5">
+        <ds-markdown-viewer [value]="homeNewsMetadataValue"></ds-markdown-viewer>
+      </div>
+    } @else {
+      <div class="row align-items-center g-4 py-5">
+        <div class="col-lg-7">
+          <span class="hero-badge">
+            <span class="badge-dot"></span>
+            Open Access Digital Repository
+          </span>
+          <h1 class="hero-title mt-3">
+            Discover, Preserve &amp; Share Knowledge
+          </h1>
+          <p class="hero-subtitle mt-3">
+            A modern institutional archive for research papers, theses, datasets, publications,
+            and multimedia — structured for long-term preservation and global discovery.
+          </p>
+          <div class="hero-actions d-flex flex-wrap gap-2 mt-4">
+            <a routerLink="/search" class="btn hero-btn-primary">
+              <i class="fas fa-magnifying-glass me-2" aria-hidden="true"></i>
+              Explore Repository
+            </a>
+            <a routerLink="/community-list" class="btn hero-btn-secondary">
+              <i class="fas fa-layer-group me-2" aria-hidden="true"></i>
+              Browse Communities
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-feature-stack d-flex flex-column gap-3">
+            <div class="hero-feature-card">
+              <div class="feature-icon feature-icon-blue">
+                <i class="fas fa-book-open" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h2 class="feature-title">Rich Structured Archive</h2>
+                <p class="feature-desc">Organize collections, Dublin Core metadata, PDFs, datasets, and media cleanly.</p>
+              </div>
+            </div>
+            <div class="hero-feature-card">
+              <div class="feature-icon feature-icon-emerald">
+                <i class="fas fa-bolt" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h2 class="feature-title">Faceted Search &amp; Discovery</h2>
+                <p class="feature-desc">Fast full-text Solr search with author, subject, date, and type filters.</p>
+              </div>
+            </div>
+            <div class="hero-feature-card">
+              <div class="feature-icon feature-icon-amber">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h2 class="feature-title">Trusted Preservation</h2>
+                <p class="feature-desc">Persistent links, role-based access control, licensing, and OAI-PMH indexing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
