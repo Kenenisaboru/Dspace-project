@@ -41,4 +41,6 @@ services:
     volumes:
       # Live reload custom pro theme & active theme config
       - ../../custom-ui/themes/custom:/app/src/themes/custom
-      - ../../custom-ui/themes/eager-themes-components.ts:/app/sr
+      - ../../custom-ui/themes/eager-themes-components.ts:/app/src/themes/eager-themes-components.ts
+      - ../../custom-ui/themes/themes-listable-components.ts:/app/src/themes/themes-listable-components.ts
+      - ../../custom-ui/config/config.yml:/app/config/config.yml
