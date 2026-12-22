@@ -390,3 +390,83 @@ ds-item-page {
     letter-spacing: -0.025em;
   }
 }
+
+/* =========================================================
+   USER-FRIENDLY SIMPLIFICATION ENHANCEMENTS
+   ========================================================= */
+
+/* Larger, clearer click targets for everyday usability */
+.btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.form-control, .form-select {
+  min-height: 42px;
+  font-size: 0.96rem;
+}
+
+/* Reduce visual noise on homepage: hide the duplicate search bar directly under the hero search */
+ds-themed-home-page, ds-home-page {
+  ds-configuration-search-page {
+    .search-results-container, .page-content-header {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+/* Calmer, friendlier empty / info alerts */
+.alert {
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  box-shadow: var(--ds-pro-shadow-xs);
+}
+
+/* Clearer filter checkboxes & clickable rows */
+.facet-filter {
+  .filter-value {
+    padding: 0.35rem 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.14s ease;
+
+    &:hover {
+      background-color: #f1f5f9;
+    }
+  }
+
+  input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+}
+
+/* Cleaner focus ring for keyboard & accessibility */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Friendly spacing on community & collection lists */
+ds-top-level-community-list .list-unstyled > li,
+ds-community-list-page .tree-node {
+  border-radius: 10px;
+}
+
+/* Cleaner navbar spacing on small laptops */
+@media (max-width: 991.98px) {
+  ds-home-news .hero-search-box {
+    flex-wrap: wrap;
+    padding: 0.6rem;
+  }
+
+  ds-home-news .hero-search-btn {
+    width: 100%;
+  }
+}
+

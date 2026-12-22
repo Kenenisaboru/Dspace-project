@@ -1,7 +1,16 @@
 {
-  // DSpace default: "All of DSpace"
-  "menu.section.browse_global": "Browse DSpace",
+  // Simpler, friendlier navigation & homepage labels
+  "menu.section.browse_global": "Browse",
+  "menu.section.browse_global_communities_and_collections": "Topics & Folders",
+  "menu.section.browse_global_by_author": "By Author",
+  "menu.section.browse_global_by_title": "By Title",
+  "menu.section.browse_global_by_subject": "By Topic",
+  "menu.section.browse_global_by_dateissued": "By Date",
+  "menu.section.statistics": "Insights",
 
-  // DSpace default: "DSpace Angular :: "
-  "repository.title.prefix": "DSpace :: ",
+  "home.search-form.placeholder": "Search by title, author, topic, or year...",
+  "home.top-level-communities.head": "Browse by Department & Topic",
+  "home.recent-submissions.head": "Recently Added",
+
+  "repository.title.prefix": "DSpace · "
 }

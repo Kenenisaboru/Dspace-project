@@ -10,57 +10,80 @@
       </div>
     } @else {
       <div class="row align-items-center g-4 py-5">
+        <!-- Left: Friendly Headline + Instant Search + One-Click Shortcuts -->
         <div class="col-lg-7">
           <span class="hero-badge">
             <span class="badge-dot"></span>
-            Open Access Digital Repository
+            Simple &middot; Open Access &middot; Free to Use
           </span>
           <h1 class="hero-title mt-3">
-            Discover, Preserve &amp; Share Knowledge
+            Find &amp; Share Knowledge, Effortlessly
           </h1>
           <p class="hero-subtitle mt-3">
-            A modern institutional archive for research papers, theses, datasets, publications,
-            and multimedia — structured for long-term preservation and global discovery.
+            Search research papers, theses, books, and files in one clean place — or sign in
+            to upload and organize your own work in minutes.
           </p>
-          <div class="hero-actions d-flex flex-wrap gap-2 mt-4">
-            <a routerLink="/search" class="btn hero-btn-primary">
-              <i class="fas fa-magnifying-glass me-2" aria-hidden="true"></i>
-              Explore Repository
+
+          <!-- Instant Hero Search Bar -->
+          <form class="hero-search-form mt-4" (submit)="onQuickSearch(heroSearchInput.value, $event)" role="search" aria-label="Quick repository search">
+            <div class="hero-search-box">
+              <i class="fas fa-magnifying-glass hero-search-icon" aria-hidden="true"></i>
+              <input
+                #heroSearchInput
+                type="search"
+                class="hero-search-input"
+                placeholder="Type a title, author, topic, or keyword..."
+                aria-label="Search repository"
+              />
+              <button type="submit" class="btn hero-search-btn">
+                Search
+              </button>
+            </div>
+          </form>
+
+          <!-- One-Click Shortcut Pills -->
+          <div class="hero-shortcuts d-flex flex-wrap align-items-center gap-2 mt-3">
+            <span class="shortcut-label">Quick links:</span>
+            <a routerLink="/search" class="shortcut-pill">
+              <i class="fas fa-compass me-1" aria-hidden="true"></i> Browse All
             </a>
-            <a routerLink="/community-list" class="btn hero-btn-secondary">
-              <i class="fas fa-layer-group me-2" aria-hidden="true"></i>
-              Browse Communities
+            <a routerLink="/community-list" class="shortcut-pill">
+              <i class="fas fa-folder-open me-1" aria-hidden="true"></i> Topics &amp; Folders
+            </a>
+            <a routerLink="/submit" class="shortcut-pill">
+              <i class="fas fa-cloud-arrow-up me-1" aria-hidden="true"></i> Upload a Work
+            </a>
+            <a routerLink="/mydspace" class="shortcut-pill">
+              <i class="fas fa-user me-1" aria-hidden="true"></i> My Account
             </a>
           </div>
         </div>
 
+        <!-- Right: Simple 3-Step Guide -->
         <div class="col-lg-5">
-          <div class="hero-feature-stack d-flex flex-column gap-3">
-            <div class="hero-feature-card">
-              <div class="feature-icon feature-icon-blue">
-                <i class="fas fa-book-open" aria-hidden="true"></i>
+          <div class="hero-guide-panel">
+            <div class="guide-panel-header">How it works &mdash; 3 easy steps</div>
+            <div class="d-flex flex-column gap-3 mt-3">
+              <div class="hero-step-card">
+                <div class="step-num step-blue">1</div>
+                <div>
+                  <h2 class="feature-title">Search anything</h2>
+                  <p class="feature-desc">Use the box on the left to find papers, books, or files by keyword, author, or year.</p>
+                </div>
               </div>
-              <div>
-                <h2 class="feature-title">Rich Structured Archive</h2>
-                <p class="feature-desc">Organize collections, Dublin Core metadata, PDFs, datasets, and media cleanly.</p>
+              <div class="hero-step-card">
+                <div class="step-num step-emerald">2</div>
+                <div>
+                  <h2 class="feature-title">Browse by topic</h2>
+                  <p class="feature-desc">Open <strong>Topics &amp; Folders</strong> to explore collections grouped by department.</p>
+                </div>
               </div>
-            </div>
-            <div class="hero-feature-card">
-              <div class="feature-icon feature-icon-emerald">
-                <i class="fas fa-bolt" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h2 class="feature-title">Faceted Search &amp; Discovery</h2>
-                <p class="feature-desc">Fast full-text Solr search with author, subject, date, and type filters.</p>
-              </div>
-            </div>
-            <div class="hero-feature-card">
-              <div class="feature-icon feature-icon-amber">
-                <i class="fas fa-shield-halved" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h2 class="feature-title">Trusted Preservation</h2>
-                <p class="feature-desc">Persistent links, role-based access control, licensing, and OAI-PMH indexing.</p>
+              <div class="hero-step-card">
+                <div class="step-num step-amber">3</div>
+                <div>
+                  <h2 class="feature-title">Upload &amp; share</h2>
+                  <p class="feature-desc">Sign in and click <strong>Upload a Work</strong> to add PDFs, details, and publish.</p>
+                </div>
               </div>
             </div>
           </div>
