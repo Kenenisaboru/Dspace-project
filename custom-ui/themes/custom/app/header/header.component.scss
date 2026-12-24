@@ -1,5 +1,6 @@
 :host {
   #main-site-header {
+    position: relative;
     min-height: var(--ds-header-height);
     background-color: #ffffff;
     /* NOTE: Do NOT add backdrop-filter / transform / filter / opacity<1 here:
@@ -14,10 +15,20 @@
     }
   }
 
+  .hru-top-stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0b3d24 0%, #16a34a 48%, #d4a017 78%, #0b3d24 100%);
+    pointer-events: none;
+  }
+
   .brand-link {
-    gap: 0.65rem;
-    padding-right: 0.75rem;
-    border-right: 1px solid #e2e8f0;
+    gap: 0.7rem;
+    padding-right: 0.9rem;
+    border-right: 1px solid #dbe5dd;
     text-decoration: none;
 
     @include media-breakpoint-down(lg) {
@@ -25,55 +36,76 @@
       padding-right: 0;
     }
 
-    &:hover .brand-mark {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 41, 66, 0.25);
+    &:hover .brand-crest-wrap {
+      transform: scale(1.04);
+      border-color: #d4a017;
+      box-shadow: 0 4px 12px rgba(15, 76, 44, 0.2);
     }
   }
 
-  .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%);
-    color: #ffffff;
+  .brand-crest-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid #0f4c2c;
+    padding: 2px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 3px 10px rgba(15, 41, 66, 0.18);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 76, 44, 0.14);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    @include media-breakpoint-down(sm) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .brand-crest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 999px;
   }
 
   .brand-text {
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .brand-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #0b3d24;
     letter-spacing: -0.025em;
+    white-space: nowrap;
+
+    @include media-breakpoint-down(sm) {
+      font-size: 0.95rem;
+    }
   }
 
   .brand-subtitle {
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: #64748b;
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: #9a7008;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-top: 2px;
+    white-space: nowrap;
   }
 
   button#navbar-toggler {
     color: var(--ds-header-icon-color);
-    border-color: #cbd5e1;
+    border-color: #c7d6ca;
     border-radius: 8px;
 
     &:hover, &:focus {
       color: var(--ds-header-icon-color-hover);
-      background-color: #f1f5f9;
+      background-color: #edf4ee;
     }
   }
 }

@@ -1,43 +1,67 @@
 :host {
-  footer.pro-footer {
-    background-color: #0b1d30;
-    color: #cbd5e1;
-    border-top: 1px solid #1e3a5f;
+  footer.hru-footer {
+    background-color: #072717;
+    color: #cfe3d5;
+    border-top: 3px solid #d4a017;
     z-index: var(--ds-footer-z-index);
     text-align: left;
   }
 
   .top-footer {
-    background-color: #0f2942;
+    background: linear-gradient(180deg, #0b3d24 0%, #09311d 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
+    color: #e2f0e6;
   }
 
-  .footer-brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
-    color: #ffffff;
+  .footer-crest-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid #d4a017;
+    padding: 2px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .footer-crest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 999px;
   }
 
   .footer-brand-name {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 800;
     color: #ffffff;
     letter-spacing: -0.02em;
   }
 
-  .footer-about {
+  .footer-brand-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #fde047;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-motto {
     font-size: 0.9rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #fde68a;
+  }
+
+  .footer-about {
+    font-size: 0.88rem;
     line-height: 1.6;
-    color: #94a3b8;
-    max-width: 40ch;
+    color: #b7d2bf;
+    max-width: 42ch;
   }
 
   .footer-heading {
@@ -46,7 +70,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f8fafc;
+    color: #fde047;
     margin-bottom: 0.9rem;
   }
 
@@ -56,29 +80,29 @@
     gap: 0.5rem;
 
     a {
-      color: #94a3b8;
+      color: #c7ddd0;
       text-decoration: none;
       font-size: 0.9rem;
       transition: color 0.16s ease;
 
       &:hover, &:focus {
-        color: #93c5fd;
+        color: #fde047;
         text-decoration: none;
       }
     }
   }
 
   .bottom-footer {
-    background-color: #0b1d30;
+    background-color: #072717;
     font-size: 0.84rem;
-    color: #94a3b8;
+    color: #a9c4b2;
 
     a {
-      color: #cbd5e1;
+      color: #e2f0e6;
       text-decoration: none;
 
       &:hover, &:focus {
-        color: #ffffff;
+        color: #fde047;
         text-decoration: underline;
       }
     }
@@ -86,11 +110,11 @@
 
   .footer-meta-link {
     font-size: 0.84rem;
-    color: #94a3b8;
+    color: #a9c4b2;
     text-decoration: none;
 
     &:hover, &:focus {
-      color: #ffffff;
+      color: #fde047;
       text-decoration: underline;
     }
   }

@@ -1,16 +1,17 @@
 {
-  // Simpler, friendlier navigation & homepage labels
+  // Haramaya University Institutional Repository labels
   "menu.section.browse_global": "Browse",
-  "menu.section.browse_global_communities_and_collections": "Topics & Folders",
+  "menu.section.browse_global_communities_and_collections": "Colleges & Collections",
   "menu.section.browse_global_by_author": "By Author",
   "menu.section.browse_global_by_title": "By Title",
-  "menu.section.browse_global_by_subject": "By Topic",
-  "menu.section.browse_global_by_dateissued": "By Date",
+  "menu.section.browse_global_by_subject": "By Subject",
+  "menu.section.browse_global_by_dateissued": "By Issue Date",
   "menu.section.statistics": "Insights",
 
-  "home.search-form.placeholder": "Search by title, author, topic, or year...",
-  "home.top-level-communities.head": "Browse by Department & Topic",
-  "home.recent-submissions.head": "Recently Added",
+  "home.search-form.placeholder": "Search Haramaya University theses, papers, authors, or topics...",
+  "home.top-level-communities.head": "Colleges, Institutes & Communities",
+  "home.recent-submissions.head": "Recently Published Research",
 
-  "repository.title.prefix": "DSpace · "
+  "repository.title.prefix": "Haramaya University Repository · ",
+  "home.title": "Home"
 }

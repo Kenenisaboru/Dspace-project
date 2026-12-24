@@ -4,36 +4,37 @@
 $font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $headings-font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 $headings-font-weight: 700;
-$headings-color: #0f172a;
+$headings-color: #0b2416;
 $line-height-base: 1.6;
 
-/*** COLOR PALETTE — Modern Academic Slate & Royal Blue ***/
-$primary:   #0f2942;  // Deep Midnight Navy
-$secondary: #475569;  // Cool Slate
-$success:   #059669;  // Crisp Emerald
-$info:      #2563eb;  // Royal Blue Accent
-$warning:   #d97706;  // Scholarly Amber
-$danger:    #dc2626;  // Refined Crimson
-$light:     #f8fafc;  // Soft Off-White Surface
-$dark:      #0b1d30;  // Executive Deep Navy
+/*** COLOR PALETTE — Haramaya University Official Emerald & Gold ***/
+$primary:   #0f4c2c;  // Haramaya Deep Forest Emerald
+$secondary: #475569;  // Cool Academic Slate
+$success:   #15803d;  // Rich Campus Green
+$info:      #0e7490;  // Clean Academic Teal
+$warning:   #d4a017;  // Haramaya Scholarly Gold
+$danger:    #b91c1c;  // Refined Crimson
+$light:     #f6f9f6;  // Soft Ivory-Sage Surface
+$dark:      #072717;  // Deep Executive Forest
 
 $theme-custom-semantic-colors: (
-  "accent": #2563eb,
-  "amber": #d97706,
+  "accent": #d4a017,
+  "emerald": #16a34a,
+  "forest": #0b3d24,
 );
 
 /*** BOOTSTRAP DESIGN TOKENS ***/
 $min-contrast-ratio: 3 !default;
 
-$body-bg: #f8fafc;
-$body-color: #334155;
+$body-bg: #f6f9f6;
+$body-color: #2c3e35;
 
-$link-color: #1d4ed8;
+$link-color: #0f5c34;
 $link-decoration: none;
-$link-hover-color: #1e3a8a;
+$link-hover-color: #0b3d24;
 $link-hover-decoration: underline;
 
-$border-color: #e2e8f0;
+$border-color: #dbe5dd;
 $border-radius: 0.5rem;
 $border-radius-sm: 0.375rem;
 $border-radius-lg: 0.75rem;
@@ -46,43 +47,43 @@ $btn-border-radius-lg: 0.625rem;
 $btn-padding-y: 0.5rem;
 $btn-padding-x: 1.05rem;
 
-$input-border-color: #cbd5e1;
-$input-focus-border-color: #2563eb;
+$input-border-color: #c7d6ca;
+$input-focus-border-color: #15803d;
 $input-border-radius: 0.5rem;
 $input-border-radius-lg: 0.625rem;
 
-$card-border-color: #e2e8f0;
+$card-border-color: #dbe5dd;
 $card-border-radius: 0.75rem;
 $card-bg: #ffffff;
-$card-cap-bg: #f8fafc;
+$card-cap-bg: #f6f9f6;
 
-$table-accent-bg: #f8fafc;
-$table-hover-bg: #f1f5f9;
-$table-border-color: #e2e8f0;
+$table-accent-bg: #f6f9f6;
+$table-hover-bg: #edf4ee;
+$table-border-color: #dbe5dd;
 
-$navbar-dark-color: #e2e8f0;
+$navbar-dark-color: #e2f0e6;
 $navbar-dark-hover-color: #ffffff;
 
-$dropdown-border-color: #e2e8f0;
+$dropdown-border-color: #dbe5dd;
 $dropdown-border-radius: 0.625rem;
-$dropdown-link-hover-bg: #f1f5f9;
-$dropdown-link-hover-color: #0f2942;
+$dropdown-link-hover-bg: #edf4ee;
+$dropdown-link-hover-color: #0b3d24;
 
 /*** DSPACE CUSTOM SASS VARIABLES ***/
 $ds-header-bg: #ffffff;
-$ds-header-icon-color: #334155;
-$ds-header-icon-color-hover: #0f2942;
+$ds-header-icon-color: #1f3b2c;
+$ds-header-icon-color-hover: #0f4c2c;
 
 $ds-navbar-bg: transparent;
-$ds-navbar-link-color: #334155;
-$ds-navbar-link-color-hover: #0f2942;
+$ds-navbar-link-color: #1f3b2c;
+$ds-navbar-link-color-hover: #0f4c2c;
 $ds-expandable-navbar-bg: #ffffff;
-$ds-header-navbar-border-bottom-color: #e2e8f0;
+$ds-header-navbar-border-bottom-color: #dbe5dd;
 
-$ds-admin-sidebar-bg: #0f2942;
-$ds-admin-sidebar-active-bg: #1b3b5c;
-$ds-admin-sidebar-fg: #cbd5e1;
+$ds-admin-sidebar-bg: #0b3d24;
+$ds-admin-sidebar-active-bg: #145a36;
+$ds-admin-sidebar-fg: #d1e7d7;
 
-$ds-home-news-link-color: #93c5fd;
+$ds-home-news-link-color: #fde047;
 $ds-breadcrumb-link-color: #475569;
-$ds-breadcrumb-link-active-color: #0f172a;
+$ds-breadcrumb-link-active-color: #0b2416;

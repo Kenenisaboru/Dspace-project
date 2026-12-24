@@ -1,57 +1,68 @@
 <section class="pro-hero mt-ncs">
+  <!-- Atmospheric Campus Background Image + Deep Forest Overlay -->
+  <img
+    src="assets/custom/images/hru-hero.png"
+    alt=""
+    aria-hidden="true"
+    class="hero-bg-photo"
+  />
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-grid-overlay" aria-hidden="true"></div>
-  <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-  <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-gold" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-green" aria-hidden="true"></div>
 
-  <div class="container position-relative">
+  <div class="container position-relative hero-inner">
     @if (homeNewsMetadataValue$ | async; as homeNewsMetadataValue) {
       <div class="hero-cms-content py-5">
         <ds-markdown-viewer [value]="homeNewsMetadataValue"></ds-markdown-viewer>
       </div>
     } @else {
       <div class="row align-items-center g-4 py-5">
-        <!-- Left: Friendly Headline + Instant Search + One-Click Shortcuts -->
+        <!-- Left: Haramaya University Identity + Instant Search + Quick Links -->
         <div class="col-lg-7">
-          <span class="hero-badge">
-            <span class="badge-dot"></span>
-            Simple &middot; Open Access &middot; Free to Use
-          </span>
+          <div class="hero-badge">
+            <img src="assets/custom/images/hru-logo.png" alt="" aria-hidden="true" class="hero-badge-logo" />
+            <span>Haramaya University &middot; Est. 1954 &middot; Ethiopia</span>
+          </div>
+
           <h1 class="hero-title mt-3">
-            Find &amp; Share Knowledge, Effortlessly
+            Building the Basis<br />
+            for <span class="hero-title-gold">Development</span>
           </h1>
+
           <p class="hero-subtitle mt-3">
-            Search research papers, theses, books, and files in one clean place — or sign in
-            to upload and organize your own work in minutes.
+            Official digital repository for theses, dissertations, peer-reviewed research,
+            datasets, and academic publications from Haramaya University&rsquo;s colleges and institutes.
           </p>
 
-          <!-- Instant Hero Search Bar -->
-          <form class="hero-search-form mt-4" (submit)="onQuickSearch(heroSearchInput.value, $event)" role="search" aria-label="Quick repository search">
+          <!-- Prominent Instant Search Bar -->
+          <form class="hero-search-form mt-4" (submit)="onQuickSearch(heroSearchInput.value, $event)" role="search" aria-label="Search Haramaya University Repository">
             <div class="hero-search-box">
               <i class="fas fa-magnifying-glass hero-search-icon" aria-hidden="true"></i>
               <input
                 #heroSearchInput
                 type="search"
                 class="hero-search-input"
-                placeholder="Type a title, author, topic, or keyword..."
-                aria-label="Search repository"
+                placeholder="Search theses, papers, authors, colleges, or topics..."
+                aria-label="Search Haramaya University repository"
               />
               <button type="submit" class="btn hero-search-btn">
-                Search
+                <i class="fas fa-arrow-right me-1" aria-hidden="true"></i> Search
               </button>
             </div>
           </form>
 
           <!-- One-Click Shortcut Pills -->
           <div class="hero-shortcuts d-flex flex-wrap align-items-center gap-2 mt-3">
-            <span class="shortcut-label">Quick links:</span>
+            <span class="shortcut-label">Quick access:</span>
             <a routerLink="/search" class="shortcut-pill">
-              <i class="fas fa-compass me-1" aria-hidden="true"></i> Browse All
+              <i class="fas fa-compass me-1" aria-hidden="true"></i> All Research
             </a>
             <a routerLink="/community-list" class="shortcut-pill">
-              <i class="fas fa-folder-open me-1" aria-hidden="true"></i> Topics &amp; Folders
+              <i class="fas fa-building-columns me-1" aria-hidden="true"></i> Colleges
             </a>
-            <a routerLink="/submit" class="shortcut-pill">
-              <i class="fas fa-cloud-arrow-up me-1" aria-hidden="true"></i> Upload a Work
+            <a routerLink="/submit" class="shortcut-pill shortcut-pill-gold">
+              <i class="fas fa-cloud-arrow-up me-1" aria-hidden="true"></i> Submit Work
             </a>
             <a routerLink="/mydspace" class="shortcut-pill">
               <i class="fas fa-user me-1" aria-hidden="true"></i> My Account
@@ -59,30 +70,48 @@
           </div>
         </div>
 
-        <!-- Right: Simple 3-Step Guide -->
+        <!-- Right: University at a Glance + 3-Step Guide -->
         <div class="col-lg-5">
           <div class="hero-guide-panel">
-            <div class="guide-panel-header">How it works &mdash; 3 easy steps</div>
-            <div class="d-flex flex-column gap-3 mt-3">
+            <!-- Key Facts Row -->
+            <div class="hru-stats-row">
+              <div class="hru-stat">
+                <div class="hru-stat-val">1954</div>
+                <div class="hru-stat-lbl">Founded</div>
+              </div>
+              <div class="hru-stat-divider"></div>
+              <div class="hru-stat">
+                <div class="hru-stat-val">12</div>
+                <div class="hru-stat-lbl">Academic Units</div>
+              </div>
+              <div class="hru-stat-divider"></div>
+              <div class="hru-stat">
+                <div class="hru-stat-val">Open</div>
+                <div class="hru-stat-lbl">Global Access</div>
+              </div>
+            </div>
+
+            <div class="guide-panel-header mt-3">Quick Start &mdash; 3 Simple Steps</div>
+            <div class="d-flex flex-column gap-2 mt-2">
               <div class="hero-step-card">
-                <div class="step-num step-blue">1</div>
+                <div class="step-num step-gold">1</div>
                 <div>
-                  <h2 class="feature-title">Search anything</h2>
-                  <p class="feature-desc">Use the box on the left to find papers, books, or files by keyword, author, or year.</p>
+                  <h2 class="feature-title">Search research</h2>
+                  <p class="feature-desc">Find papers, theses, and datasets by title, author, or college.</p>
                 </div>
               </div>
               <div class="hero-step-card">
-                <div class="step-num step-emerald">2</div>
+                <div class="step-num step-green">2</div>
                 <div>
-                  <h2 class="feature-title">Browse by topic</h2>
-                  <p class="feature-desc">Open <strong>Topics &amp; Folders</strong> to explore collections grouped by department.</p>
+                  <h2 class="feature-title">Browse by college</h2>
+                  <p class="feature-desc">Pick any faculty below to jump straight into its collection.</p>
                 </div>
               </div>
               <div class="hero-step-card">
-                <div class="step-num step-amber">3</div>
+                <div class="step-num step-teal">3</div>
                 <div>
-                  <h2 class="feature-title">Upload &amp; share</h2>
-                  <p class="feature-desc">Sign in and click <strong>Upload a Work</strong> to add PDFs, details, and publish.</p>
+                  <h2 class="feature-title">Deposit &amp; share</h2>
+                  <p class="feature-desc">Sign in and click <strong>Submit Work</strong> to archive your publication.</p>
                 </div>
               </div>
             </div>
@@ -90,5 +119,41 @@
         </div>
       </div>
     }
+  </div>
+</section>
+
+<!-- Gold Accent Bar -->
+<div class="hru-gold-bar" aria-hidden="true"></div>
+
+<!-- Interactive Colleges, Institutes & Schools Showcase -->
+<section class="hru-colleges-section">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+      <div>
+        <span class="section-eyebrow">Academic Structure</span>
+        <h2 class="section-heading mb-0">Explore by College &amp; Institute</h2>
+      </div>
+      <a routerLink="/community-list" class="btn btn-outline-primary btn-sm">
+        View All Communities <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="row g-3">
+      @for (college of colleges; track college.code) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            class="college-card h-100"
+            [routerLink]="['/search']"
+            [queryParams]="{ query: college.query }"
+          >
+            <div class="college-icon-wrap" [class]="'college-accent-' + college.accent">
+              <i class="fas {{ college.icon }}" aria-hidden="true"></i>
+            </div>
+            <div class="college-code">{{ college.code }}</div>
+            <div class="college-name">{{ college.name }}</div>
+          </a>
+        </div>
+      }
+    </div>
   </div>
 </section>
