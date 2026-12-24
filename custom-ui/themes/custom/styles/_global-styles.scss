@@ -340,6 +340,9 @@ nav[aria-label="breadcrumb"] {
 
 /* ---- Dropdowns & Modals ---- */
 .dropdown-menu {
+  z-index: 1030;
+  background-color: #ffffff;
+  color: #0f172a;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   box-shadow: var(--ds-pro-shadow-md);
@@ -350,11 +353,29 @@ nav[aria-label="breadcrumb"] {
     padding: 0.45rem 0.8rem;
     font-size: 0.9rem;
     font-weight: 500;
+    color: #1e293b;
 
     &:hover, &:focus {
       background-color: #f1f5f9;
       color: #0f2942;
     }
+  }
+}
+
+/* Ensure header auth / language / browse menus always stay above page sections (and below Bootstrap modals at 1050+) */
+#main-site-header {
+  position: relative;
+  z-index: 1020;
+}
+
+ds-auth-nav-menu,
+ds-lang-switch,
+ds-search-navbar,
+ds-navbar {
+  .dropdown-menu {
+    z-index: 1040 !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
   }
 }
 

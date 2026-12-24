@@ -3,6 +3,7 @@
 
   .pro-hero {
     position: relative;
+    z-index: 0;
     overflow: hidden;
     background: linear-gradient(135deg, #0b1d30 0%, #0f2942 48%, #1e3a8a 100%);
     color: #f8fafc;

@@ -1,9 +1,9 @@
 :host {
   #main-site-header {
     min-height: var(--ds-header-height);
-    background-color: var(--ds-header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: #ffffff;
+    /* NOTE: Do NOT add backdrop-filter / transform / filter / opacity<1 here:
+       it creates a stacking context that traps header dropdown menus behind the hero banner! */
 
     @include media-breakpoint-up(md) {
       height: var(--ds-header-height);
