@@ -1,16 +1,10 @@
-# Production SSR build of DSpace Angular 10 with custom-ui overlaid
-FROM docker.io/node:22-alpine AS build
-
-RUN apk --no-cache add python3 make g++
+# Production SSR build of DSpace Angular 10 using pre-installed node_modules from dspace-10_x
+FROM dspace/dspace-angular:dspace-10_x AS build
 
 WORKDIR /app
-COPY dspace-angular-dspace-10.1/package.json dspace-angular-dspace-10.1/package-lock.json ./
-RUN npm ci
-
 ENV NODE_OPTIONS="--max_old_space_size=4096"
 
-# Copy base DSpace Angular source, then overlay custom-ui themes & config
-COPY dspace-angular-dspace-10.1/ /app/
+# Overlay custom-ui themes & config onto the base image source
 COPY custom-ui/themes/custom /app/src/themes/custom
 COPY custom-ui/themes/eager-themes-components.ts /app/src/themes/eager-themes-components.ts
 COPY custom-ui/themes/themes-listable-components.ts /app/src/themes/themes-listable-components.ts
