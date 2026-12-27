@@ -1,0 +1,5 @@
+# Secrets & local overrides
+.env
+production/nginx/certs/*.key
+production/nginx/certs/*.crt
+backups/

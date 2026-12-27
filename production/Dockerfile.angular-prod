@@ -1,0 +1,35 @@
+# Production SSR build of DSpace Angular 10 with custom-ui overlaid
+FROM docker.io/node:22-alpine AS build
+
+RUN apk --no-cache add python3 make g++
+
+WORKDIR /app
+COPY dspace-angular-dspace-10.1/package.json dspace-angular-dspace-10.1/package-lock.json ./
+RUN npm ci
+
+ENV NODE_OPTIONS="--max_old_space_size=4096"
+
+# Copy base DSpace Angular source, then overlay custom-ui themes & config
+COPY dspace-angular-dspace-10.1/ /app/
+COPY custom-ui/themes/custom /app/src/themes/custom
+COPY custom-ui/themes/eager-themes-components.ts /app/src/themes/eager-themes-components.ts
+COPY custom-ui/themes/themes-listable-components.ts /app/src/themes/themes-listable-components.ts
+COPY custom-ui/config/config.yml /app/config/config.yml
+
+RUN npm run build:prod
+
+FROM docker.io/node:22-alpine
+
+RUN npm install --global pm2
+
+COPY --chown=node:node --from=build /app/dist /app/dist
+COPY --chown=node:node custom-ui/config /app/config
+COPY --chown=node:node dspace-angular-dspace-10.1/docker/dspace-ui.json /app/dspace-ui.json
+
+WORKDIR /app
+USER node
+ENV NODE_ENV=production
+EXPOSE 4000
+
+ENTRYPOINT ["pm2-runtime", "start", "dspace-ui.json"]
+CMD ["--json"]

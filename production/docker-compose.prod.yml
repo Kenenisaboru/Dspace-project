@@ -1,0 +1,89 @@
+# Production override for DSpace 10.1 (used with DSpace-dspace-10.1/docker-compose.yml)
+# Usage:
+#   docker compose --env-file .env -p d10 -f DSpace-dspace-10.1/docker-compose.yml -f production/docker-compose.prod.yml up -d --build
+
+services:
+  dspacedb:
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dspace}
+      POSTGRES_USER: ${POSTGRES_USER:-dspace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # Bind Postgres to localhost only (not exposed externally)
+    ports: !override
+      - "127.0.0.1:5432:5432"
+
+  dspacesolr:
+    restart: unless-stopped
+    # Bind Solr to localhost only (not exposed externally)
+    ports: !override
+      - "127.0.0.1:8983:8983"
+
+  dspace:
+    restart: unless-stopped
+    depends_on:
+      - dspacedb
+      - dspacesolr
+    # Bind backend to localhost only (public traffic goes through Nginx HTTPS) and remove debug port 8000
+    ports: !override
+      - "127.0.0.1:8080:8080"
+    environment:
+      dspace__P__ui__P__url: ${DSPACE_UI_URL:-https://localhost}
+      dspace__P__server__P__url: ${DSPACE_SERVER_URL:-https://localhost/server}
+      dspace__P__server__P__ssr__P__url: http://dspace:8080/server
+      proxies__P__trusted__P__ipranges: 172.23.0
+      server__P__forward__D__headers__D__strategy: native
+      db__P__username: ${POSTGRES_USER:-dspace}
+      db__P__password: ${POSTGRES_PASSWORD}
+      # Strong password policy: min 8 chars, upper, lower, digit, special char
+      authentication__D__password__P__regex__D__validation__P__pattern: "^(?=.*?[a-z])(?=.*?[A-Z])(?=\\S*?[0-9])(?=\\S*?[!?@#$%^&+=]).{8,}$"
+      # SMTP settings
+      mail__P__server: ${MAIL_SERVER:-}
+      mail__P__server__P__port: ${MAIL_PORT:-587}
+      mail__P__server__P__username: ${MAIL_USERNAME:-}
+      mail__P__server__P__password: ${MAIL_PASSWORD:-}
+      mail__P__from__P__address: ${MAIL_FROM:-noreply@localhost}
+      mail__P__feedback__P__recipient: ${MAIL_FEEDBACK:-admin@localhost}
+
+  dspace-angular:
+    container_name: dspace-angular
+    restart: unless-stopped
+    image: dspace-angular-prod:10.1-custom
+    build:
+      context: ..
+      dockerfile: production/Dockerfile.angular-prod
+    depends_on:
+      - dspace
+    networks:
+      - dspacenet
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      DSPACE_UI_SSL: "true"
+      DSPACE_UI_HOST: ${DSPACE_PUBLIC_HOST:-localhost}
+      DSPACE_UI_PORT: "443"
+      DSPACE_UI_NAMESPACE: /
+      DSPACE_UI_BASEURL: ${DSPACE_UI_URL:-https://localhost}
+      DSPACE_REST_SSL: "true"
+      DSPACE_REST_HOST: ${DSPACE_PUBLIC_HOST:-localhost}
+      DSPACE_REST_PORT: "443"
+      DSPACE_REST_NAMESPACE: /server
+      DSPACE_REST_SSRBASEURL: http://dspace:8080/server
+    volumes:
+      - ../custom-ui/config/config.yml:/app/config/config.yml:ro
+
+  nginx:
+    container_name: dspace-nginx
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - dspace
+      - dspace-angular
+    networks:
+      - dspacenet
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro

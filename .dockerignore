@@ -1,0 +1,8 @@
+.git
+.env
+backups
+Govt-org
+DSpace-dspace-10.1
+**/node_modules
+dspace-angular-dspace-10.1/dist
+dspace-angular-dspace-10.1/.angular

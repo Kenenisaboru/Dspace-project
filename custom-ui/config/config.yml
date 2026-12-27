@@ -1,7 +1,7 @@
 rest:
-  ssl: false
+  ssl: true
   host: localhost
-  port: 8080
+  port: 443
   nameSpace: /server
 
 themes:
