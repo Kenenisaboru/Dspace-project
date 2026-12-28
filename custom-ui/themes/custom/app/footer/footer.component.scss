@@ -1,24 +1,24 @@
 :host {
   footer.hru-footer {
-    background-color: #072717;
-    color: #cfe3d5;
-    border-top: 3px solid #d4a017;
+    background-color: #0a192f;
+    color: #cbd5e1;
+    border-top: 3px solid #0d9488;
     z-index: var(--ds-footer-z-index);
     text-align: left;
   }
 
   .top-footer {
-    background: linear-gradient(180deg, #0b3d24 0%, #09311d 100%);
+    background-color: #0f2442;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #e2f0e6;
+    color: #e2e8f0;
   }
 
   .footer-crest-wrap {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 999px;
     background: #ffffff;
-    border: 2px solid #d4a017;
+    border: 2px solid #0d9488;
     padding: 2px;
     display: inline-flex;
     align-items: center;
@@ -36,41 +36,41 @@
 
   .footer-brand-name {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 800;
+    font-size: 1.08rem;
+    font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.02em;
   }
 
   .footer-brand-sub {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    color: #fde047;
+    color: #5eead4;
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
 
   .footer-motto {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-style: italic;
-    font-weight: 600;
-    color: #fde68a;
+    font-weight: 500;
+    color: #99f6e4;
   }
 
   .footer-about {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     line-height: 1.6;
-    color: #b7d2bf;
+    color: #cbd5e1;
     max-width: 42ch;
   }
 
   .footer-heading {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #fde047;
+    color: #5eead4;
     margin-bottom: 0.9rem;
   }
 
@@ -80,41 +80,41 @@
     gap: 0.5rem;
 
     a {
-      color: #c7ddd0;
+      color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: color 0.16s ease;
 
       &:hover, &:focus {
-        color: #fde047;
+        color: #5eead4;
         text-decoration: none;
       }
     }
   }
 
   .bottom-footer {
-    background-color: #072717;
-    font-size: 0.84rem;
-    color: #a9c4b2;
+    background-color: #0a192f;
+    font-size: 0.82rem;
+    color: #94a3b8;
 
     a {
-      color: #e2f0e6;
+      color: #e2e8f0;
       text-decoration: none;
 
       &:hover, &:focus {
-        color: #fde047;
+        color: #5eead4;
         text-decoration: underline;
       }
     }
   }
 
   .footer-meta-link {
-    font-size: 0.84rem;
-    color: #a9c4b2;
+    font-size: 0.82rem;
+    color: #94a3b8;
     text-decoration: none;
 
     &:hover, &:focus {
-      color: #fde047;
+      color: #5eead4;
       text-decoration: underline;
     }
   }
