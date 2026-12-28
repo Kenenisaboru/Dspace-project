@@ -1,85 +1,87 @@
 :root {
   /* Header & Navigation */
   @include media-breakpoint-up(md) {
-    --ds-header-height: 78px;
-    --ds-header-logo-height: 46px;
+    --ds-header-height: 76px;
+    --ds-header-logo-height: 44px;
   }
   @include media-breakpoint-down(sm) {
-    --ds-header-height: 70px;
-    --ds-header-logo-height: 38px;
+    --ds-header-height: 68px;
+    --ds-header-logo-height: 36px;
   }
 
   --ds-header-bg: #ffffff;
-  --ds-header-icon-color: #1f3b2c;
-  --ds-header-icon-color-hover: #15803d;
+  --ds-header-icon-color: #1e3a5f;
+  --ds-header-icon-color-hover: #0d9488;
   --ds-header-navbar-border-bottom-height: 1px;
-  --ds-header-navbar-border-bottom-color: #dbe5dd;
+  --ds-header-navbar-border-bottom-color: #e2e8f0;
 
   --ds-navbar-bg: transparent;
   --ds-navbar-item-padding: 0.45rem 0.85rem;
-  --ds-navbar-link-color: #1f3b2c;
+  --ds-navbar-link-color: #1e293b;
   --ds-navbar-link-bg: transparent;
-  --ds-navbar-link-color-hover: #0f4c2c;
-  --ds-navbar-link-bg-hover: #edf4ee;
+  --ds-navbar-link-color-hover: #0f2442;
+  --ds-navbar-link-bg-hover: #f1f5f9;
 
   --ds-expandable-navbar-bg: #ffffff;
-  --ds-expandable-navbar-link-color: #1f3b2c;
+  --ds-expandable-navbar-link-color: #1e293b;
   --ds-expandable-navbar-link-bg: transparent;
-  --ds-expandable-navbar-link-color-hover: #0f4c2c;
-  --ds-expandable-navbar-link-bg-hover: #e8f5ec;
-  --ds-expandable-navbar-border-top-color: #dbe5dd;
+  --ds-expandable-navbar-link-color-hover: #0f2442;
+  --ds-expandable-navbar-link-bg-hover: #f1f5f9;
+  --ds-expandable-navbar-border-top-color: #e2e8f0;
   --ds-expandable-navbar-border-top-height: 0;
   --ds-expandable-navbar-padding-top: 0;
 
   /* Hero Banner */
-  --ds-banner-text-background: rgba(7, 39, 23, 0.78);
+  --ds-banner-text-background: rgba(15, 36, 66, 0.86);
   --ds-banner-background-gradient-width: 240px;
-  --ds-home-news-link-color: #fde047;
+  --ds-home-news-link-color: #5eead4;
   --ds-home-news-link-hover-color: #ffffff;
 
-  /* Admin Sidebar — Haramaya Forest Green */
-  --ds-admin-sidebar-bg: #0b3d24;
-  --ds-admin-sidebar-header-bg: #072717;
-  --ds-admin-sidebar-active-bg: #145a36;
-  --ds-admin-sidebar-link-color: #d1e7d7;
+  /* Admin Sidebar — Academic Navy */
+  --ds-admin-sidebar-bg: #0f2442;
+  --ds-admin-sidebar-header-bg: #0a192f;
+  --ds-admin-sidebar-active-bg: #1e3a5f;
+  --ds-admin-sidebar-link-color: #cbd5e1;
   --ds-admin-sidebar-link-hover-color: #ffffff;
 
   /* Breadcrumb */
-  --ds-breadcrumb-bg: #eef4ef;
-  --ds-breadcrumb-link-color: #3d5648;
-  --ds-breadcrumb-link-active-color: #0b2416;
+  --ds-breadcrumb-bg: #f8fafc;
+  --ds-breadcrumb-link-color: #475569;
+  --ds-breadcrumb-link-active-color: #0f2442;
 
   /* Footer */
-  --ds-top-footer-bg: #0b3d24;
-  --ds-footer-bg: #072717;
-  --ds-footer-border: 2px solid #d4a017;
+  --ds-top-footer-bg: #0f2442;
+  --ds-footer-bg: #0a192f;
+  --ds-footer-border: 3px solid #0d9488;
   --ds-footer-padding: 0;
 
   /* Thumbnails & Cards */
-  --ds-thumbnail-placeholder-background: #eef4ef;
-  --ds-thumbnail-placeholder-border: 1px solid #dbe5dd;
-  --ds-thumbnail-placeholder-color: #4f6f5b;
+  --ds-thumbnail-placeholder-background: #f1f5f9;
+  --ds-thumbnail-placeholder-border: 1px solid #e2e8f0;
+  --ds-thumbnail-placeholder-color: #475569;
 
   /* Misc */
   --ds-item-page-img-field-default-inline-height: 24px;
   --ds-item-page-img-field-ror-inline-height: var(--ds-item-page-img-field-default-inline-height);
-  --ds-slider-color: #15803d;
-  --ds-slider-handle-color: #0b3d24;
+  --ds-slider-color: #0d9488;
+  --ds-slider-handle-color: #0f2442;
 
-  /* Haramaya Brand Tokens */
-  --hru-forest: #072717;
-  --hru-green-dark: #0b3d24;
-  --hru-green: #0f4c2c;
-  --hru-green-mid: #15803d;
-  --hru-green-bright: #16a34a;
-  --hru-gold: #d4a017;
-  --hru-gold-bright: #facc15;
-  --hru-gold-soft: #fef9c3;
+  /* Academic Library Brand Tokens */
+  --lib-navy-deep: #0a192f;
+  --lib-navy: #0f2442;
+  --lib-navy-mid: #16325b;
+  --lib-navy-light: #1e3a5f;
+  --lib-teal: #0d9488;
+  --lib-teal-dark: #0f766e;
+  --lib-teal-soft: #ccfbf1;
+  --lib-gray-bg: #f4f6f9;
+  --lib-surface-alt: #f8fafc;
+  --lib-border: #e2e8f0;
 
-  --ds-pro-shadow-xs: 0 1px 2px rgba(7, 39, 23, 0.05);
-  --ds-pro-shadow-sm: 0 6px 18px rgba(7, 39, 23, 0.08);
-  --ds-pro-shadow-md: 0 14px 32px rgba(7, 39, 23, 0.12);
+  --ds-pro-shadow-xs: 0 1px 2px rgba(15, 36, 66, 0.04);
+  --ds-pro-shadow-sm: 0 4px 14px rgba(15, 36, 66, 0.06);
+  --ds-pro-shadow-md: 0 12px 28px rgba(15, 36, 66, 0.09);
   --ds-pro-radius-md: 10px;
   --ds-pro-radius-lg: 14px;
-  --ds-pro-border: 1px solid #dbe5dd;
+  --ds-pro-border: 1px solid #e2e8f0;
 }
