@@ -1,0 +1,302 @@
+<div class="lib-dashboard">
+  <div class="lib-dashboard-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="lib-sidebar" aria-label="Workspace navigation">
+      <div class="lib-sidebar-header">
+        <span class="lib-sidebar-badge">
+          <i class="fas fa-university"></i>
+        </span>
+        <div>
+          <div class="lib-sidebar-title">MyDSpace</div>
+          <div class="lib-sidebar-sub">Academic Workspace</div>
+        </div>
+      </div>
+
+      <form class="lib-sidebar-search" (ngSubmit)="applySidebarSearch()">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input
+          type="text"
+          name="sidebarSearch"
+          [(ngModel)]="sidebarSearchQuery"
+          placeholder="Filter submissions..."
+          aria-label="Filter MyDSpace items" />
+      </form>
+
+      <nav class="lib-nav-group" aria-label="Queue views">
+        <div class="lib-nav-heading">Workspace Views</div>
+        <button
+          type="button"
+          class="lib-nav-link"
+          [class.is-active]="activeConfig === 'workspace'"
+          (click)="switchConfiguration('workspace')">
+          <i class="fas fa-folder-open"></i>
+          <span>My Submissions</span>
+        </button>
+        <button
+          type="button"
+          class="lib-nav-link"
+          [class.is-active]="activeConfig === 'workflow'"
+          (click)="switchConfiguration('workflow')">
+          <i class="fas fa-tasks"></i>
+          <span>Workflow Queue</span>
+        </button>
+        @for (option of availableConfigs; track option.value) {
+          @if (option.value !== 'workspace' && option.value !== 'workflow') {
+            <button
+              type="button"
+              class="lib-nav-link"
+              [class.is-active]="activeConfig === option.value"
+              (click)="switchConfiguration(option.value)">
+              <i [class]="getTabIcon(option.value)"></i>
+              <span>{{ getTabLabel(option) }}</span>
+            </button>
+          }
+        }
+        <button type="button" class="lib-nav-link" (click)="scrollToQueue()">
+          <i class="fas fa-list-ul"></i>
+          <span>Browse Queue</span>
+        </button>
+      </nav>
+
+      <nav class="lib-nav-group" aria-label="Repository links">
+        <div class="lib-nav-heading">Repository</div>
+        <a class="lib-nav-link" routerLink="/submit" *dsShowOnlyForRole="[roleTypeEnum.Submitter]">
+          <i class="fas fa-plus-circle"></i>
+          <span>New Submission</span>
+        </a>
+        <a class="lib-nav-link" routerLink="/community-list">
+          <i class="fas fa-sitemap"></i>
+          <span>Communities &amp; Collections</span>
+        </a>
+        <a class="lib-nav-link" routerLink="/search">
+          <i class="fas fa-search"></i>
+          <span>Search Repository</span>
+        </a>
+      </nav>
+
+      @if (isAdminUser) {
+        <nav class="lib-nav-group" aria-label="Administration shortcuts">
+          <div class="lib-nav-heading">Administration</div>
+          <a class="lib-nav-link" routerLink="/admin/search">
+            <i class="fas fa-sliders-h"></i>
+            <span>Admin Search</span>
+          </a>
+          <a class="lib-nav-link" routerLink="/admin/workflow">
+            <i class="fas fa-project-diagram"></i>
+            <span>Workflow Monitor</span>
+          </a>
+          <a class="lib-nav-link" routerLink="/access-control/epeople">
+            <i class="fas fa-users"></i>
+            <span>EPeople</span>
+          </a>
+          <a class="lib-nav-link" routerLink="/access-control/groups">
+            <i class="fas fa-user-shield"></i>
+            <span>Groups</span>
+          </a>
+        </nav>
+      }
+
+      <!-- User Profile Card -->
+      <a class="lib-profile-card" routerLink="/profile">
+        <span class="lib-avatar">{{ userInitials }}</span>
+        <div class="lib-profile-meta">
+          <div class="lib-profile-name">{{ userName || 'Repository User' }}</div>
+          <div class="lib-profile-role">{{ userRoles[0] || 'Member' }}</div>
+        </div>
+        <i class="fas fa-chevron-right lib-profile-arrow" aria-hidden="true"></i>
+      </a>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div class="lib-main">
+      <!-- Top Welcome Banner -->
+      <header class="lib-welcome-card">
+        <div>
+          <div class="lib-welcome-eyebrow">Haramaya University Digital Library</div>
+          <h1 class="lib-welcome-title">
+            Welcome back{{ userFirstName ? ', ' + userFirstName : '' }}
+          </h1>
+          <div class="lib-role-list">
+            @for (role of userRoles; track role) {
+              <span class="lib-role-badge">
+                <i class="fas fa-shield-alt"></i> {{ role }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="lib-welcome-actions">
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="refreshStats()">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="exportDashboardCsv()">
+            <i class="fas fa-download"></i> Export CSV
+          </button>
+          <a
+            class="btn btn-accent btn-sm"
+            routerLink="/submit"
+            *dsShowOnlyForRole="[roleTypeEnum.Submitter]">
+            <i class="fas fa-plus"></i> New Submission
+          </a>
+        </div>
+      </header>
+
+      <!-- 4 Live Repository Statistics Cards -->
+      <section class="lib-stats-row" aria-label="Repository statistics">
+        @for (card of statCards; track card.id) {
+          <button
+            type="button"
+            class="lib-kpi-card"
+            [ngClass]="'is-' + card.tone"
+            (click)="card.targetConfig && switchConfiguration(card.targetConfig)">
+            <div class="lib-kpi-top">
+              <span class="lib-kpi-label">{{ card.label }}</span>
+              <span class="lib-kpi-icon">
+                <i [class]="card.icon"></i>
+              </span>
+            </div>
+            <div class="lib-kpi-mid">
+              <span class="lib-kpi-value">
+                @if (statsLoading) {
+                  <span class="lib-skeleton"></span>
+                } @else if (card.count !== null) {
+                  {{ card.count }}
+                } @else {
+                  —
+                }
+              </span>
+              <span class="lib-kpi-tag">{{ card.statusTag }}</span>
+            </div>
+            <div class="lib-kpi-sub">{{ card.sublabel }}</div>
+          </button>
+        }
+      </section>
+
+      <!-- Analytical Overview Row (100% Real DSpace Data) -->
+      <section class="lib-analytics-grid" aria-label="Collections and workflow overview">
+        <!-- Collections Distribution Card -->
+        <div class="lib-panel">
+          <div class="lib-panel-head">
+            <div>
+              <h2 class="lib-panel-title">Publications by Collection</h2>
+              <p class="lib-panel-sub">Live indexed item count across repository collections</p>
+            </div>
+            <a routerLink="/community-list" class="lib-panel-link">All collections →</a>
+          </div>
+
+          @if (collectionMetrics.length > 0) {
+            <div class="lib-collection-bars">
+              @for (col of collectionMetrics; track col.id) {
+                <a class="lib-collection-row" [routerLink]="['/collections', col.id]">
+                  <div class="lib-collection-info">
+                    <span class="lib-collection-name">{{ col.name }}</span>
+                    <span class="lib-collection-count">{{ col.count }} items</span>
+                  </div>
+                  <div class="lib-progress-track">
+                    <div class="lib-progress-fill" [style.width.%]="col.widthPct"></div>
+                  </div>
+                </a>
+              }
+            </div>
+          } @else {
+            <div class="lib-empty-note">Collection metrics are loading or unavailable.</div>
+          }
+        </div>
+
+        <!-- Submission & Approval Pipeline Card -->
+        <div class="lib-panel">
+          <div class="lib-panel-head">
+            <div>
+              <h2 class="lib-panel-title">Approval Workflow</h2>
+              <p class="lib-panel-sub">Current repository review stages</p>
+            </div>
+            <button type="button" class="lib-panel-link-btn" (click)="switchConfiguration('workflow')">
+              Open queue →
+            </button>
+          </div>
+
+          <div class="lib-pipeline-steps">
+            <div class="lib-pipeline-step">
+              <div class="lib-step-circle">1</div>
+              <div class="lib-step-body">
+                <div class="lib-step-title">Submitted (Workspace)</div>
+                <div class="lib-step-meta">In preparation or draft</div>
+              </div>
+              <span class="lib-step-count">{{ workspaceCount ?? '—' }}</span>
+            </div>
+            <div class="lib-pipeline-step">
+              <div class="lib-step-circle is-teal">2</div>
+              <div class="lib-step-body">
+                <div class="lib-step-title">Pending Review (Pool)</div>
+                <div class="lib-step-meta">Waiting to be claimed</div>
+              </div>
+              <span class="lib-step-count">{{ poolCount ?? '—' }}</span>
+            </div>
+            <div class="lib-pipeline-step">
+              <div class="lib-step-circle is-navy">3</div>
+              <div class="lib-step-body">
+                <div class="lib-step-title">Active Review &amp; Editor</div>
+                <div class="lib-step-meta">Claimed / Metadata check</div>
+              </div>
+              <span class="lib-step-count">{{ workflowTotalCount ?? '—' }}</span>
+            </div>
+            <div class="lib-pipeline-step">
+              <div class="lib-step-circle is-done"><i class="fas fa-check"></i></div>
+              <div class="lib-step-body">
+                <div class="lib-step-title">Published</div>
+                <div class="lib-step-meta">Publicly searchable</div>
+              </div>
+              <span class="lib-step-count">{{ publishedTotalCount ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submissions & Workflow Queue -->
+      <section id="hru-queue-section" class="lib-panel">
+        <div class="lib-queue-header">
+          <div>
+            <h2 class="lib-panel-title">Submissions &amp; Workflow Queue</h2>
+            <p class="lib-panel-sub">Review, claim, edit metadata, or start a new deposit.</p>
+          </div>
+
+          @if (availableConfigs.length > 0) {
+            <div class="lib-filter-tabs" role="tablist" aria-label="MyDSpace queue filter tabs">
+              @for (option of availableConfigs; track option.value) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="lib-filter-tab"
+                  [class.is-active]="activeConfig === option.value"
+                  [attr.aria-selected]="activeConfig === option.value"
+                  (click)="switchConfiguration(option.value)">
+                  <i [class]="getTabIcon(option.value)"></i>
+                  <span>{{ getTabLabel(option) }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Existing DSpace Notifications & New Submission Controls (100% preserved) -->
+        <div class="lib-dspace-controls">
+          <ds-suggestions-notification></ds-suggestions-notification>
+          <ds-my-dspace-qa-events-notifications></ds-my-dspace-qa-events-notifications>
+          <ds-my-dspace-new-submission *dsShowOnlyForRole="[roleTypeEnum.Submitter]"></ds-my-dspace-new-submission>
+        </div>
+
+        <!-- Existing DSpace Search / MyDSpace Results (100% preserved) -->
+        <div class="hru-mydspace-results">
+          @if (configuration && context) {
+            <ds-search
+              [configuration]="configuration"
+              [configurationList]="(configurationList$ | async)"
+              [context]="context"
+              [viewModeList]="viewModeList"
+            ></ds-search>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
