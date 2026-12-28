@@ -3,3 +3,9 @@
 production/nginx/certs/*.key
 production/nginx/certs/*.crt
 backups/
+
+# Embedded separate repositories & local build/runtime artifacts
+Govt-org/
+DSpace-dspace-10.1/nginx/
+**/node_modules/
+*.log
