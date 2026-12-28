@@ -4,7 +4,7 @@
     min-height: var(--ds-header-height);
     background-color: #ffffff;
     /* NOTE: Do NOT add backdrop-filter / transform / filter / opacity<1 here:
-       it creates a stacking context that traps header dropdown menus behind the hero banner! */
+       it creates a stacking context that traps header dropdown menus behind page content. */
 
     @include media-breakpoint-up(md) {
       height: var(--ds-header-height);
@@ -20,15 +20,15 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #0b3d24 0%, #16a34a 48%, #d4a017 78%, #0b3d24 100%);
+    height: 3px;
+    background: linear-gradient(90deg, #0f2442 0%, #1e3a5f 65%, #0d9488 100%);
     pointer-events: none;
   }
 
   .brand-link {
-    gap: 0.7rem;
-    padding-right: 0.9rem;
-    border-right: 1px solid #dbe5dd;
+    gap: 0.75rem;
+    padding-right: 1rem;
+    border-right: 1px solid #e2e8f0;
     text-decoration: none;
 
     @include media-breakpoint-down(lg) {
@@ -37,30 +37,29 @@
     }
 
     &:hover .brand-crest-wrap {
-      transform: scale(1.04);
-      border-color: #d4a017;
-      box-shadow: 0 4px 12px rgba(15, 76, 44, 0.2);
+      border-color: #0d9488;
+      box-shadow: 0 4px 12px rgba(15, 36, 66, 0.14);
     }
   }
 
   .brand-crest-wrap {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 999px;
     background: #ffffff;
-    border: 2px solid #0f4c2c;
+    border: 2px solid #0f2442;
     padding: 2px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15, 76, 44, 0.14);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 36, 66, 0.08);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 
     @include media-breakpoint-down(sm) {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
     }
   }
 
@@ -77,21 +76,21 @@
 
   .brand-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.06rem;
-    font-weight: 800;
-    color: #0b3d24;
-    letter-spacing: -0.025em;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #0f2442;
+    letter-spacing: -0.02em;
     white-space: nowrap;
 
     @include media-breakpoint-down(sm) {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
   }
 
   .brand-subtitle {
-    font-size: 0.67rem;
-    font-weight: 700;
-    color: #9a7008;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #0f766e;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-top: 2px;
@@ -100,12 +99,12 @@
 
   button#navbar-toggler {
     color: var(--ds-header-icon-color);
-    border-color: #c7d6ca;
+    border-color: #cbd5e1;
     border-radius: 8px;
 
     &:hover, &:focus {
-      color: var(--ds-header-icon-color-hover);
-      background-color: #edf4ee;
+      color: #0d9488;
+      background-color: #f1f5f9;
     }
   }
 }
