@@ -14,7 +14,7 @@
     text-decoration: none;
     display: block;
     width: 100%;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     border-radius: 8px;
     transition: background-color 0.16s ease, color 0.16s ease;
@@ -30,32 +30,32 @@
   transition: background-color 0.16s ease;
 
   .toggle-menu-icon, .ds-menu-item:not(.dropdown-menu .ds-menu-item) {
-    color: #1f3b2c;
+    color: #1e293b;
   }
 
   &:hover, &:focus-within {
-    background-color: #edf4ee;
+    background-color: #f1f5f9;
 
     .toggle-menu-icon, .ds-menu-item:not(.dropdown-menu .ds-menu-item) {
-      color: #0b3d24;
+      color: #0f2442;
     }
 
     .dropdown-menu {
       background-color: #ffffff;
-      border: 1px solid #dbe5dd;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      box-shadow: 0 14px 32px rgba(7, 39, 23, 0.14);
+      box-shadow: 0 12px 28px rgba(15, 36, 66, 0.12);
       padding: 0.35rem;
 
       .ds-menu-item {
-        color: #1f3b2c;
+        color: #1e293b;
         background-color: transparent;
         border-radius: 6px;
         padding: 0.45rem 0.75rem;
 
         &:hover, &:focus {
-          color: #0f4c2c;
-          background-color: #e8f5ec;
+          color: #0f766e;
+          background-color: #f1f5f9;
         }
       }
     }
