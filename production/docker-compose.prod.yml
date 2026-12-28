@@ -59,9 +59,9 @@ services:
     ports:
       - "127.0.0.1:4000:4000"
     environment:
-      DSPACE_UI_SSL: "true"
-      DSPACE_UI_HOST: ${DSPACE_PUBLIC_HOST:-localhost}
-      DSPACE_UI_PORT: "443"
+      DSPACE_UI_SSL: "false"
+      DSPACE_UI_HOST: "0.0.0.0"
+      DSPACE_UI_PORT: "4000"
       DSPACE_UI_NAMESPACE: /
       DSPACE_UI_BASEURL: ${DSPACE_UI_URL:-https://localhost}
       DSPACE_REST_SSL: "true"
@@ -85,5 +85,5 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/certs:/etc/nginx/certs:ro
+      - ../production/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../production/nginx/certs:/etc/nginx/certs:ro
